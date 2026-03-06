@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking | RayaLens</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">RAYALENS</div>
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><button class="btn-logout" onclick="logout()">Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="form-section">
+        <div class="form-container">
+            <h2 id="welcomeMsg">Welcome to Booking</h2>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Select Package</label>
+                    <select id="package" onchange="calculateTotal()">
+                        <option value="120">Solo/Couple (RM 120)</option>
+                        <option value="250">Family Package (RM 250)</option>
+                        <option value="500">Premium VVIP (RM 500)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Additional Pax (+RM 20 per person)</label>
+                    <input type="number" id="extraPax" value="0" min="0" oninput="calculateTotal()">
+                </div>
+                <div class="form-group"><label>Photoshoot Date</label><input type="date" id="bookingDate" required></div>
+                <div style="background: #f9f6f0; padding: 20px; border-radius: 10px; text-align: center; border: 1px solid #ddd;">
+                    <p style="margin:0; font-size: 14px;">Grand Total:</p>
+                    <h2 id="totalDisplay" style="color:#064e3b;">RM 120.00</h2>
+                </div>
+                <button type="submit" class="btn-submit">Confirm Reservation</button>
+            </form>
+        </div>
+
+        <div class="form-container" style="max-width: 800px;">
+            <h2>My Booking History</h2>
+            <table>
+                <thead><tr><th>Package</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody id="historyBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 RayaLens Photography Studio. All Rights Reserved.</p></footer>
+    <script src="booking.js"></script>
+</body>
+</html>
